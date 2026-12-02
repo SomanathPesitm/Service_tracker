@@ -82,7 +82,6 @@ try {
                             <div class="alert alert-info">
                                 <h6>No tickets assigned to your department yet.</h6>
                                 <p>Tickets need to be assigned by admin first.</p>
-                                <a href="admin_simple.php" class="btn btn-primary">Go to Admin Dashboard</a>
                             </div>
                         <?php else: ?>
                             <div class="table-responsive">

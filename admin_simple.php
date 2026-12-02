@@ -94,7 +94,6 @@ try {
                     <div class="card-body">
                         <?php if (empty($tickets)): ?>
                             <p class="text-muted">No tickets found. Students need to submit tickets first.</p>
-                            <p><a href="student_dashboard.php" class="btn btn-primary">Go to Student Dashboard</a></p>
                         <?php else: ?>
                             <div class="table-responsive">
                                 <table class="table table-striped">
