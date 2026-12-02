@@ -8,6 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
+    require 'db_connect.php';
     $email = $_POST['email'] ?? '';
     $password = $_POST['password'] ?? '';
     $role = $_POST['role'] ?? '';
@@ -18,7 +19,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     try {
-        require 'db_connect.php';
         // Find user with PDO
         $stmt = $pdo->prepare('SELECT id, username, email, password, role, department_id FROM users WHERE email = ? AND role = ?');
         $stmt->execute([$email, $role]);
