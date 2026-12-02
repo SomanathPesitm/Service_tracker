@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/backend/auth.php';
+
 // Handle error messages
 $error = '';
 if (isset($_GET['error'])) {
@@ -9,6 +11,7 @@ if (isset($_GET['error'])) {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <script src="session-history.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login | Service Tracker</title>
   <style>
@@ -216,6 +219,17 @@ if (isset($_GET['error'])) {
 </head>
 <body>
   <div class="login-container">
+    <?php if (isLoggedIn()): ?>
+    <h2>You’re signed in</h2>
+    <form id="switchAccount" action="backend/logout.php" method="post">
+      <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
+      <input type="hidden" name="return_to_login" value="1">
+      <button type="submit">Sign out and switch accounts</button>
+    </form>
+    <div class="register-link">
+      <a href="<?php echo htmlspecialchars($_SESSION['user_role']); ?>_dashboard.php">Continue to dashboard</a>
+    </div>
+    <?php else: ?>
     <h2>Welcome Back</h2>
     
     <?php if ($error): ?>
@@ -225,6 +239,7 @@ if (isset($_GET['error'])) {
     <?php endif; ?>
     
     <form action="backend/login.php" method="POST" id="loginForm">
+      <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
       <div class="form-group">
         <label for="email">Email Address</label>
         <input type="email" id="email" name="email" placeholder="Enter your email address" required>
@@ -250,6 +265,31 @@ if (isset($_GET['error'])) {
       <p>Don't have an account? <a href="register.php">Create one here</a></p>
       <p><a href="index.html">← Back to Home</a></p>
     </div>
+    <?php endif; ?>
   </div>
+  <script>
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) return; // session-history.js is revalidating this page.
+      if (document.getElementById('loginForm')) {
+        history.replaceState({serviceTrackerSignIn: true}, '');
+        return;
+      }
+
+      // Let the browser restore this entry's state before checking it.
+      setTimeout(async () => {
+        if (!history.state || !history.state.serviceTrackerSignIn) return;
+        const form = document.getElementById('switchAccount');
+        try {
+          // A background POST preserves Forward history. Reload only after logout.
+          const response = await fetch(form.action, {
+            method: 'POST', body: new FormData(form), redirect: 'manual', keepalive: true
+          });
+          if (response.type === 'opaqueredirect') location.reload();
+        } catch {
+          // The visible sign-out form still works if the request fails.
+        }
+      }, 0);
+    });
+  </script>
 </body>
 </html>

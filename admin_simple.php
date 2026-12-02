@@ -1,14 +1,6 @@
 <?php
-session_start();
-
-// Set admin session if not set
-if (!isset($_SESSION['user_role'])) {
-    $_SESSION['user_id'] = 1;
-    $_SESSION['user_name'] = 'Admin';
-    $_SESSION['user_email'] = 'admin@college.edu';
-    $_SESSION['user_role'] = 'admin';
-    $_SESSION['department_id'] = null;
-}
+require_once 'backend/auth.php';
+requireRole(['admin']);
 
 require_once 'backend/db_connect.php';
 
@@ -55,6 +47,7 @@ try {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <script src="session-history.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard | Service Tracker</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -66,7 +59,10 @@ try {
             <a class="navbar-brand" href="#">Service Tracker - Admin</a>
             <div class="navbar-nav ms-auto">
                 <span class="navbar-text me-3">Welcome, Admin</span>
-                <a class="nav-link" href="index.html">Logout</a>
+                <form action="backend/logout.php" method="post">
+                    <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
+                    <button class="btn btn-link nav-link" type="submit">Logout</button>
+                </form>
             </div>
         </div>
     </nav>
@@ -98,7 +94,6 @@ try {
                     <div class="card-body">
                         <?php if (empty($tickets)): ?>
                             <p class="text-muted">No tickets found. Students need to submit tickets first.</p>
-                            <p><a href="student_dashboard.php" class="btn btn-primary">Go to Student Dashboard</a></p>
                         <?php else: ?>
                             <div class="table-responsive">
                                 <table class="table table-striped">

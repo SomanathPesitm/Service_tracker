@@ -1,8 +1,10 @@
 <?php
+require_once 'auth.php';
+requireRole(['student'], '../');
 require 'db_connect.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $student_id = $_POST['student_id'] ?? '';
+    $student_id = $_SESSION['user_id'];
     $department_id = $_POST['department_id'] ?? '';
     $title = $_POST['service'] ?? '';
     $description = $_POST['description'] ?? '';

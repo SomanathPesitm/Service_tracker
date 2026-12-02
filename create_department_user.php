@@ -1,9 +1,9 @@
 <?php
-require_once 'backend/db_connect.php';
 require_once 'backend/auth.php';
 
 // Require admin role
 requireRole(['admin']);
+require_once 'backend/db_connect.php';
 
 $user = getCurrentUser();
 $error = '';
@@ -80,6 +80,7 @@ try {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <script src="session-history.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Department User | Service Tracker</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -116,7 +117,10 @@ try {
             <div class="navbar-nav ms-auto">
                 <span class="navbar-text me-3">Welcome, <?php echo htmlspecialchars($user['username']); ?></span>
                 <a class="nav-link" href="admin_dashboard.php">Back to Dashboard</a>
-                <a class="nav-link" href="backend/logout.php">Logout</a>
+                <form action="backend/logout.php" method="post">
+                    <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
+                    <button class="btn btn-link nav-link" type="submit">Logout</button>
+                </form>
             </div>
         </div>
     </nav>

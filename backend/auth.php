@@ -1,5 +1,7 @@
 <?php
-session_start();
+// Send no-store headers on every session response, including redirects.
+session_cache_limiter('nocache');
+session_start(['use_strict_mode' => true, 'cookie_httponly' => true]);
 
 // Check if user is logged in
 function isLoggedIn() {
@@ -12,22 +14,21 @@ function hasRole($role) {
 }
 
 // Check if user can access specific role pages
-function requireRole($allowedRoles) {
+function requireRole($allowedRoles, $root = '') {
     if (!isLoggedIn()) {
-        // OLD: header('Location: ../login.html');
-        header('Location: /service_tracker/login.html');
+        header('Location: ' . $root . 'login.php', true, 303);
         exit();
     }
     
     if (!in_array($_SESSION['user_role'], $allowedRoles)) {
-        // OLD: header('Location: ../index.html');
-        header('Location: /service_tracker/index.html');
+        header('Location: ' . $root . 'index.html', true, 303);
         exit();
     }
 }
 
 // Login user
 function loginUser($user) {
+    $_SESSION = [];
     session_regenerate_id(true);
     $_SESSION['user_id'] = $user['id'];
     $_SESSION['user_name'] = $user['username'];
@@ -38,10 +39,14 @@ function loginUser($user) {
 
 // Logout user
 function logoutUser() {
+    $_SESSION = [];
+    if (ini_get('session.use_cookies')) {
+        $options = session_get_cookie_params();
+        unset($options['lifetime']);
+        $options['expires'] = time() - 3600;
+        setcookie(session_name(), '', $options);
+    }
     session_destroy();
-    // OLD: header('Location: ../index.html');
-    header('Location: /service_tracker/index.html');
-    exit();
 }
 
 // Get current user info

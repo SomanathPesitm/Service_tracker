@@ -3,7 +3,6 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-require_once 'db_connect.php';
 require_once 'auth.php';
 
 
@@ -13,6 +12,7 @@ if (!isLoggedIn()) {
     exit;
 }
 
+require_once 'db_connect.php';
 $user = getCurrentUser(); // This correctly gets the user data as an array
 
 $ticketId = (int)($_GET['id'] ?? 0);
@@ -73,7 +73,11 @@ try {
     $pdf->Cell(40, 7, 'Created Date:', 0, 0);
     $pdf->Cell(0, 7, $ticket['created_at'], 0, 1);
 
-    $pdf->Output('D', 'ticket_' . $ticketId . '.pdf');
+    // Keep the session's no-store policy on the download as well.
+    $content = $pdf->Output('S');
+    header('Content-Type: application/pdf');
+    header('Content-Disposition: attachment; filename="ticket_' . $ticketId . '.pdf"');
+    echo $content;
 } catch (Exception $e) {
     http_response_code(500);
     echo 'Error: ' . $e->getMessage();

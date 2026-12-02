@@ -1,9 +1,9 @@
 <?php
-require_once 'backend/db_connect.php';
 require_once 'backend/auth.php';
 
 // Require department role
 requireRole(['department']);
+require_once 'backend/db_connect.php';
 
 $user = getCurrentUser();
 $error = '';
@@ -141,6 +141,7 @@ try {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <script src="session-history.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Department Dashboard | Service Tracker</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -260,9 +261,10 @@ try {
                     <i class="fas fa-user me-1"></i>
                     Welcome, <?php echo htmlspecialchars($user['name']); ?>
                 </span>
-                <a class="nav-link" href="backend/logout.php">
-                    <i class="fas fa-sign-out-alt me-1"></i>Logout
-                </a>
+                <form action="backend/logout.php" method="post">
+                    <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
+                    <button class="btn btn-link nav-link" type="submit"><i class="fas fa-sign-out-alt me-1"></i>Logout</button>
+                </form>
             </div>
         </div>
     </nav>
