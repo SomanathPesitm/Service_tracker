@@ -55,7 +55,10 @@ try {
             <a class="navbar-brand" href="#">Service Tracker - Department</a>
             <div class="navbar-nav ms-auto">
                 <span class="navbar-text me-3">Welcome, <?php echo $_SESSION['user_name']; ?></span>
-                <a class="nav-link" href="backend/logout.php">Logout</a>
+                <form action="backend/logout.php" method="post">
+                    <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
+                    <button class="btn btn-link nav-link" type="submit">Logout</button>
+                </form>
             </div>
         </div>
     </nav>

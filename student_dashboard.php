@@ -117,9 +117,12 @@ try {
                 </div>
                 <div class="flex items-center space-x-4">
                     <span class="text-white/90">Welcome, <?php echo htmlspecialchars($user['name']); ?></span>
-                    <a href="backend/logout.php" class="bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-lg transition-all duration-200 flex items-center">
-                        <i class="bi bi-box-arrow-right mr-2"></i>Logout
-                    </a>
+                    <form action="backend/logout.php" method="post">
+                        <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
+                        <button type="submit" class="bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-lg transition-all duration-200 flex items-center">
+                            <i class="bi bi-box-arrow-right mr-2"></i>Logout
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>
