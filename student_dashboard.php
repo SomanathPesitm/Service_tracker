@@ -1,9 +1,9 @@
 <?php
-require_once 'backend/db_connect.php';
 require_once 'backend/auth.php';
 
 // Require student role
 requireRole(['student']);
+require_once 'backend/db_connect.php';
 
 $user = getCurrentUser();
 $error = '';
@@ -67,6 +67,7 @@ try {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <script src="session-history.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Dashboard | Service Tracker</title>
     <script src="https://cdn.tailwindcss.com"></script>

@@ -1,14 +1,6 @@
 <?php
-session_start();
-
-// Set department session if not set
-if (!isset($_SESSION['user_role'])) {
-    $_SESSION['user_id'] = 2;
-    $_SESSION['user_name'] = 'Library Head';
-    $_SESSION['user_email'] = 'library@college.edu';
-    $_SESSION['user_role'] = 'department';
-    $_SESSION['department_id'] = 2;
-}
+require_once 'backend/auth.php';
+requireRole(['department']);
 
 require_once 'backend/db_connect.php';
 
@@ -52,6 +44,7 @@ try {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <script src="session-history.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Department Dashboard | Service Tracker</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -62,7 +55,7 @@ try {
             <a class="navbar-brand" href="#">Service Tracker - Department</a>
             <div class="navbar-nav ms-auto">
                 <span class="navbar-text me-3">Welcome, <?php echo $_SESSION['user_name']; ?></span>
-                <a class="nav-link" href="index.html">Logout</a>
+                <a class="nav-link" href="backend/logout.php">Logout</a>
             </div>
         </div>
     </nav>

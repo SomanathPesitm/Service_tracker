@@ -1,4 +1,13 @@
 <?php
+require_once __DIR__ . '/backend/auth.php';
+
+// Returning to the sign-in form ends the previous authenticated session.
+if (isLoggedIn()) {
+    logoutUser();
+    header('Location: login.php', true, 303);
+    exit;
+}
+
 // Handle error messages
 $error = '';
 if (isset($_GET['error'])) {
@@ -9,6 +18,7 @@ if (isset($_GET['error'])) {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <script src="session-history.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login | Service Tracker</title>
   <style>
@@ -225,6 +235,7 @@ if (isset($_GET['error'])) {
     <?php endif; ?>
     
     <form action="backend/login.php" method="POST" id="loginForm">
+      <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
       <div class="form-group">
         <label for="email">Email Address</label>
         <input type="email" id="email" name="email" placeholder="Enter your email address" required>

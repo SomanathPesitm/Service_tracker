@@ -1,14 +1,6 @@
 <?php
-session_start();
-
-// Set admin session if not set
-if (!isset($_SESSION['user_role'])) {
-    $_SESSION['user_id'] = 1;
-    $_SESSION['user_name'] = 'Admin';
-    $_SESSION['user_email'] = 'admin@college.edu';
-    $_SESSION['user_role'] = 'admin';
-    $_SESSION['department_id'] = null;
-}
+require_once 'backend/auth.php';
+requireRole(['admin']);
 
 require_once 'backend/db_connect.php';
 
@@ -55,6 +47,7 @@ try {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <script src="session-history.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard | Service Tracker</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -66,7 +59,7 @@ try {
             <a class="navbar-brand" href="#">Service Tracker - Admin</a>
             <div class="navbar-nav ms-auto">
                 <span class="navbar-text me-3">Welcome, Admin</span>
-                <a class="nav-link" href="index.html">Logout</a>
+                <a class="nav-link" href="backend/logout.php">Logout</a>
             </div>
         </div>
     </nav>
