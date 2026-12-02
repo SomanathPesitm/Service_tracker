@@ -272,10 +272,23 @@ if (isset($_GET['error'])) {
       if (event.persisted) return; // session-history.js is revalidating this page.
       if (document.getElementById('loginForm')) {
         history.replaceState({serviceTrackerSignIn: true}, '');
-      } else if (history.state && history.state.serviceTrackerSignIn) {
-        // Only Back to a previous sign-in form should sign out automatically.
-        document.getElementById('switchAccount').submit();
+        return;
       }
+
+      // Let the browser restore this entry's state before checking it.
+      setTimeout(async () => {
+        if (!history.state || !history.state.serviceTrackerSignIn) return;
+        const form = document.getElementById('switchAccount');
+        try {
+          // A background POST preserves Forward history. Reload only after logout.
+          const response = await fetch(form.action, {
+            method: 'POST', body: new FormData(form), redirect: 'manual', keepalive: true
+          });
+          if (response.type === 'opaqueredirect') location.reload();
+        } catch {
+          // The visible sign-out form still works if the request fails.
+        }
+      }, 0);
     });
   </script>
 </body>
